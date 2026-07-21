@@ -2,7 +2,7 @@
 <Container version="2">
   <Name>Batcharr</Name>
   <Repository>ghcr.io/bmj812/batcharr:latest</Repository>
-  <Registry>https://github.com/users/BMJ812/packages/container/package/batcharr</Registry>
+  <Registry>https://ghcr.io</Registry>
   <Network>bridge</Network>
   <MyIP/>
   <Shell>sh</Shell>
@@ -106,4 +106,5 @@
           Required="true"
           Mask="false">false</Config>
 </Container>
+
 
