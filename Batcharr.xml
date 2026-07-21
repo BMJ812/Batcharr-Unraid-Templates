@@ -1,0 +1,108 @@
+﻿<?xml version="1.0"?>
+<Container version="2">
+  <Name>Batcharr</Name>
+  <Repository>ghcr.io/bmj812/batcharr:latest</Repository>
+  <Registry>https://github.com/users/BMJ812/packages/container/package/batcharr</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+
+  <Support>https://forums.unraid.net/topic/199956-support-batcharr-bulk-radarr-and-sonarr-requests/</Support>
+  <Project>https://github.com/BMJ812/Batcharr</Project>
+
+  <Overview>Batcharr is a bulk request interface for Radarr and Sonarr. Paste lists of movies and television shows, review matches, detect duplicates, and submit approved titles to your Arr applications.</Overview>
+
+  <Category>MediaApp:Other</Category>
+  <WebUI>http://[IP]:[PORT:3000]</WebUI>
+
+  <TemplateURL>https://raw.githubusercontent.com/BMJ812/Batcharr-Unraid-Templates/main/Batcharr.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/BMJ812/Batcharr-Unraid-Templates/main/images/batcharr.png</Icon>
+
+  <ExtraParams/>
+  <PostArgs/>
+  <CPUset/>
+  <DonateText/>
+  <DonateLink/>
+  <Requires/>
+
+  <Config Name="WebUI Port"
+          Target="3000"
+          Default="5058"
+          Mode="tcp"
+          Description="Port used to access the Batcharr WebUI."
+          Type="Port"
+          Display="always"
+          Required="true"
+          Mask="false">5058</Config>
+
+  <Config Name="Appdata"
+          Target="/config"
+          Default="/mnt/user/appdata/batcharr"
+          Mode="rw"
+          Description="Persistent Batcharr database, settings, and encrypted credentials."
+          Type="Path"
+          Display="always"
+          Required="true"
+          Mask="false">/mnt/user/appdata/batcharr</Config>
+
+  <Config Name="PUID"
+          Target="PUID"
+          Default="99"
+          Mode=""
+          Description="Unraid user ID."
+          Type="Variable"
+          Display="advanced"
+          Required="true"
+          Mask="false">99</Config>
+
+  <Config Name="PGID"
+          Target="PGID"
+          Default="100"
+          Mode=""
+          Description="Unraid users group ID."
+          Type="Variable"
+          Display="advanced"
+          Required="true"
+          Mask="false">100</Config>
+
+  <Config Name="Timezone"
+          Target="TZ"
+          Default="America/Los_Angeles"
+          Mode=""
+          Description="IANA timezone used by Batcharr."
+          Type="Variable"
+          Display="always"
+          Required="true"
+          Mask="false">America/Los_Angeles</Config>
+
+  <Config Name="Batcharr Password"
+          Target="BATCHARR_PASSWORD"
+          Default=""
+          Mode=""
+          Description="Optional WebUI password. Leaving this blank disables Batcharr login protection."
+          Type="Variable"
+          Display="always"
+          Required="false"
+          Mask="true"></Config>
+
+  <Config Name="Batcharr Secret"
+          Target="BATCHARR_SECRET"
+          Default=""
+          Mode=""
+          Description="Stable random secret used to encrypt stored Radarr and Sonarr API keys. Generate with: openssl rand -hex 32"
+          Type="Variable"
+          Display="always"
+          Required="true"
+          Mask="true"></Config>
+
+  <Config Name="Secure Cookie"
+          Target="BATCHARR_COOKIE_SECURE"
+          Default="false"
+          Mode=""
+          Description="Set to true only when accessing Batcharr exclusively through HTTPS."
+          Type="Variable"
+          Display="advanced"
+          Required="true"
+          Mask="false">false</Config>
+</Container>
