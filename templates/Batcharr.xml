@@ -16,7 +16,7 @@
   <Category>MediaApp:Other</Category>
   <WebUI>http://[IP]:[PORT:3000]</WebUI>
 
-  <TemplateURL>https://raw.githubusercontent.com/BMJ812/Batcharr-Unraid-Templates/main/Batcharr.xml</TemplateURL>
+  <TemplateURL>https://raw.githubusercontent.com/BMJ812/Batcharr-Unraid-Templates/main/templates/Batcharr.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/BMJ812/Batcharr-Unraid-Templates/main/images/batcharr.png</Icon>
 
   <ExtraParams/>
@@ -106,3 +106,4 @@
           Required="true"
           Mask="false">false</Config>
 </Container>
+

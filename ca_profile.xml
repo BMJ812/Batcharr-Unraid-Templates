@@ -1,0 +1,7 @@
+﻿<?xml version="1.0"?>
+<Maintainer>
+  <Profile>Official Unraid Community Applications templates maintained by BMJ812. This repository currently provides the Batcharr Docker application template.</Profile>
+  <Forum>https://forums.unraid.net/topic/199956-support-batcharr-bulk-radarr-and-sonarr-requests/</Forum>
+  <WebPage>https://github.com/BMJ812/Batcharr-Unraid-Templates</WebPage>
+  <Icon>https://raw.githubusercontent.com/BMJ812/Batcharr-Unraid-Templates/main/images/batcharr.png</Icon>
+</Maintainer>
