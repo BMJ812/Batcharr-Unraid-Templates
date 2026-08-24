@@ -1,8 +1,8 @@
-﻿<?xml version="1.0"?>
+<?xml version="1.0"?>
 <Container version="2">
   <Name>Batcharr</Name>
   <Repository>ghcr.io/bmj812/batcharr:latest</Repository>
-  <Registry>https://ghcr.io</Registry>
+  <Registry>https://github.com/BMJ812/Batcharr/pkgs/container/batcharr</Registry>
   <Network>bridge</Network>
   <MyIP/>
   <Shell>sh</Shell>
@@ -10,27 +10,33 @@
 
   <Support>https://forums.unraid.net/topic/199956-support-batcharr-bulk-radarr-and-sonarr-requests/</Support>
   <Project>https://github.com/BMJ812/Batcharr</Project>
+  <ReadMe>https://raw.githubusercontent.com/BMJ812/Batcharr-Unraid-Templates/main/README.md</ReadMe>
 
-  <Overview>Batcharr is a bulk request interface for Radarr and Sonarr. Paste lists of movies and television shows, review matches, detect duplicates, and submit approved titles to your Arr applications.</Overview>
+  <Overview>Batcharr is a self-hosted bulk media request and review interface for Radarr and Sonarr. Import copied external lists, pasted movie and TV titles, TXT/CSV/JSON files, or optional TMDb lists; review metadata and alternate matches; detect titles already in your Arr libraries; and submit only the requests you approve. Batcharr also includes persistent request history, encrypted credential storage, optional WebUI password protection, configurable Arr request defaults, and optional Discord slash-command requests.</Overview>
 
   <Category>MediaApp:Other</Category>
+  <ExtraSearchTerms>batch bulk request radarr sonarr arr media movies television tv discord tmdb list import</ExtraSearchTerms>
   <WebUI>http://[IP]:[PORT:3000]</WebUI>
 
   <TemplateURL>https://raw.githubusercontent.com/BMJ812/Batcharr-Unraid-Templates/main/templates/Batcharr.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/BMJ812/Batcharr-Unraid-Templates/main/images/batcharr.png</Icon>
+
+  <Requires>At least one reachable Radarr or Sonarr instance is required for media requests. Internet access is required to pull the container image and for optional TMDb or Discord integrations.</Requires>
+  <Changes>Documentation and Community Apps metadata refresh. Added detailed README integration, richer search metadata, explicit zlib license metadata, and clarified container settings.</Changes>
+  <Date>2026-08-24</Date>
+  <License>Zlib</License>
 
   <ExtraParams/>
   <PostArgs/>
   <CPUset/>
   <DonateText/>
   <DonateLink/>
-  <Requires/>
 
   <Config Name="WebUI Port"
           Target="3000"
           Default="5058"
           Mode="tcp"
-          Description="Port used to access the Batcharr WebUI."
+          Description="Host port used to access the Batcharr WebUI. Container port 3000 is fixed."
           Type="Port"
           Display="always"
           Required="true"
@@ -40,7 +46,7 @@
           Target="/config"
           Default="/mnt/user/appdata/batcharr"
           Mode="rw"
-          Description="Persistent Batcharr database, settings, and encrypted credentials."
+          Description="Persistent Batcharr SQLite database, settings, request history, and encrypted credentials. Keep this mapping when updating or recreating the container."
           Type="Path"
           Display="always"
           Required="true"
@@ -50,7 +56,7 @@
           Target="PUID"
           Default="99"
           Mode=""
-          Description="Unraid user ID."
+          Description="Unraid user ID used to run Batcharr inside the container. The standard Unraid nobody user is 99."
           Type="Variable"
           Display="advanced"
           Required="true"
@@ -60,7 +66,7 @@
           Target="PGID"
           Default="100"
           Mode=""
-          Description="Unraid users group ID."
+          Description="Unraid group ID used to run Batcharr inside the container. The standard Unraid users group is 100."
           Type="Variable"
           Display="advanced"
           Required="true"
@@ -70,7 +76,7 @@
           Target="TZ"
           Default="America/Los_Angeles"
           Mode=""
-          Description="IANA timezone used by Batcharr."
+          Description="IANA timezone used by Batcharr for timestamps and runtime behavior. Change this to your local timezone if needed."
           Type="Variable"
           Display="always"
           Required="true"
@@ -80,7 +86,7 @@
           Target="BATCHARR_PASSWORD"
           Default=""
           Mode=""
-          Description="Optional WebUI password. Leaving this blank disables Batcharr login protection."
+          Description="Optional shared WebUI password. Leaving this blank disables Batcharr login protection; do that only on a trusted LAN, VPN, or otherwise access-controlled network."
           Type="Variable"
           Display="always"
           Required="false"
@@ -90,7 +96,7 @@
           Target="BATCHARR_SECRET"
           Default=""
           Mode=""
-          Description="Stable random secret used to encrypt stored Radarr and Sonarr API keys. Generate with: openssl rand -hex 32"
+          Description="Required stable secret used to encrypt stored Radarr, Sonarr, TMDb, and Discord credentials. Generate a strong value such as: openssl rand -hex 32. Do not change or lose it after setup; changing it makes previously stored encrypted credentials unreadable."
           Type="Variable"
           Display="always"
           Required="true"
@@ -100,11 +106,9 @@
           Target="BATCHARR_COOKIE_SECURE"
           Default="false"
           Mode=""
-          Description="Set to true only when accessing Batcharr exclusively through HTTPS."
+          Description="Set to true only when browsers access Batcharr exclusively through HTTPS. Leave false for normal direct HTTP access on your LAN."
           Type="Variable"
           Display="advanced"
           Required="true"
           Mask="false">false</Config>
 </Container>
-
-
